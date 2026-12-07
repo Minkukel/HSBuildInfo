@@ -294,6 +294,44 @@ def _enum_value(table, value):
     return table[value]
 
 
+def _library_json_version(builder):
+    manifest_path = os.path.join(builder.path, "library.json")
+
+    if not os.path.isfile(manifest_path):
+        sys.stderr.write(
+            "HSBuildInfo: library '{}' has no library.json; reporting "
+            "UNKNOWN.\n".format(builder.name)
+        )
+        return "UNKNOWN"
+
+    try:
+        with io.open(manifest_path, "r", encoding="utf-8") as manifest_file:
+            manifest = json.load(manifest_file)
+    except (OSError, ValueError) as error:
+        sys.stderr.write(
+            "HSBuildInfo: cannot read library.json for '{}': {}; "
+            "reporting UNKNOWN.\n".format(builder.name, error)
+        )
+        return "UNKNOWN"
+
+    if not isinstance(manifest, dict) or manifest.get("name") != builder.name:
+        sys.stderr.write(
+            "HSBuildInfo: library.json name does not match resolved library "
+            "'{}'; reporting UNKNOWN.\n".format(builder.name)
+        )
+        return "UNKNOWN"
+
+    version = manifest.get("version")
+    if not isinstance(version, str) or not _is_semver(version.strip()):
+        sys.stderr.write(
+            "HSBuildInfo: library '{}' has no valid semantic version in "
+            "its own library.json; reporting UNKNOWN.\n".format(builder.name)
+        )
+        return "UNKNOWN"
+
+    return version.strip()
+
+
 def _selected_modules(environment, main_git):
     modules = []
 
@@ -302,16 +340,7 @@ def _selected_modules(environment, main_git):
             continue
 
         name = str(builder.name)
-        version = builder.version
-
-        if version is None or not _is_semver(str(version).strip()):
-            version = "UNKNOWN"
-            sys.stderr.write(
-                "HSBuildInfo: library '{}' has no valid semantic version in "
-                "its manifest; reporting UNKNOWN.\n".format(name)
-            )
-        else:
-            version = str(version).strip()
+        version = _library_json_version(builder)
 
         module_git = _module_git_info(builder.path, main_git)
         if module_git["state"] != "available":
