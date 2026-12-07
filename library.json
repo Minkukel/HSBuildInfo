@@ -1,0 +1,19 @@
+{
+    "name": "HSBuildInfo",
+    "version": "0.1.0",
+    "description": "Compile-time firmware and dependency build metadata for PlatformIO.",
+    "frameworks": [
+        "arduino"
+    ],
+    "platforms": [
+        "espressif32"
+    ],
+    "headers": [
+        "HSBuildInfo.h"
+    ],
+    "build": {
+        "includeDir": "include",
+        "srcDir": "src",
+        "extraScript": "scripts/hsbuildinfo_extra.py"
+    }
+}
