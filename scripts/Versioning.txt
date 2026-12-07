@@ -1,10 +1,12 @@
-Committype	Versieactie	Voorbeeld
-feat:	    Minor verhogen	2.1.0 → 2.2.0
-fix:	    Patch verhogen	2.1.0 → 2.1.1
-perf:	    Patch verhogen	2.1.0 → 2.1.1
-feat!:	    Major verhogen	2.1.0 → 3.0.0
+Voorbeeld commit prefixes:
+
+Committype	        Versieactie	    Voorbeeld
+feat:	            Minor verhogen	2.1.0 → 2.2.0
+fix:	            Patch verhogen	2.1.0 → 2.1.1
+perf:	            Patch verhogen	2.1.0 → 2.1.1
+feat!:	            Major verhogen	2.1.0 → 3.0.0
 BREAKING CHANGE:	Major verhogen	2.1.0 → 3.0.0
-docs:	    Geen wijziging	2.1.0
-chore:	    Geen wijziging	2.1.0
-refactor:	Geen wijziging	2.1.0
-test:	    Geen wijziging	2.1.0
+docs:	            Geen wijziging	2.1.0
+chore:	            Geen wijziging	2.1.0
+refactor:	        Geen wijziging	2.1.0
+test:	            Geen wijziging	2.1.0
