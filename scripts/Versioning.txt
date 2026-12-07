@@ -10,3 +10,14 @@ docs:	            Geen wijziging	2.1.0
 chore:	            Geen wijziging	2.1.0
 refactor:	        Geen wijziging	2.1.0
 test:	            Geen wijziging	2.1.0
+
+
+Commando's via GIT Bash in de repo:
+
+git config core.hooksPath .githooks
+
+chmod +x .githooks/commit-msg
+chmod +x .githooks/post-commit
+
+git add .githooks scripts/versioning.py
+git commit -m "chore: voeg automatische versionering toe"
