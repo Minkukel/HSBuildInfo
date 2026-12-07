@@ -439,16 +439,16 @@ def _write_if_changed(path, content):
     os.replace(temporary_path, path)
 
 
-def _generate_header(target, source, action_environment):
-    project_dir = action_environment.subst("$PROJECT_DIR")
-    environment_name = action_environment.subst("$PIOENV")
+def _generate_header(target, source, env):
+    project_dir = env.subst("$PROJECT_DIR")
+    environment_name = env.subst("$PIOENV")
     firmware_version = _option(
-        action_environment,
+        env,
         "custom_hsbuildinfo_firmware_version",
         "UNKNOWN",
     )
     project_name = _option(
-        action_environment,
+        env,
         "custom_hsbuildinfo_project_name",
         "",
     )
@@ -469,7 +469,7 @@ def _generate_header(target, source, action_environment):
     if not project_name:
         project_name = os.path.basename(os.path.normpath(project_dir))
 
-    build_date, build_time = _build_time(action_environment)
+    build_date, build_time = _build_time(env)
     main_git = _main_git_info(project_dir)
 
     if main_git["state"] != "available":
@@ -483,7 +483,7 @@ def _generate_header(target, source, action_environment):
             "HSBuildInfo: main repository dirty status is unknown.\n"
         )
 
-    modules = _selected_modules(action_environment, main_git)
+    modules = _selected_modules(env, main_git)
     project_data = {
         "version": firmware_version,
         "project_name": project_name,
