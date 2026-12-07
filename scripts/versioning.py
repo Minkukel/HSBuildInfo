@@ -169,7 +169,7 @@ def bump():
     )
 
     subprocess.run(
-        ["git", "add", LIBRARY_FILE],
+        ["git", "add", "--", LIBRARY_FILE],
         check=True
     )
 
