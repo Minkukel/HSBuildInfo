@@ -16,7 +16,7 @@ Commando's via GIT Bash in de repo:
 
 git config core.hooksPath .githooks
 
-chmod +x .githooks/commit-msg
+chmod +x .githooks/prepare-commit-msg
 chmod +x .githooks/post-commit
 
 git add .githooks scripts/versioning.py

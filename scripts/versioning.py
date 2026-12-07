@@ -113,12 +113,6 @@ def bump():
     message_file = Path(sys.argv[2])
     message = message_file.read_text(encoding="utf-8")
 
-    level = get_commit_level(message)
-
-    if level is None:
-        print("Versionering: geen versieaanpassing nodig.")
-        return
-
     head_data = git_optional(
         "show", f"HEAD:{LIBRARY_FILE}"
     )
@@ -136,22 +130,28 @@ def bump():
     _, head_version = parse_version(head_data)
     library, staged_version = parse_version(staged_data)
 
-    expected_version = bump_version(
-        head_version, level
-    )
-
-    # Prevent a second bump when a commit is retried.
-    if staged_version == expected_version:
+    # Een handmatige versieaanpassing heeft altijd voorrang.
+    if staged_version != head_version:
         print(
-            "Versionering: versie was al bijgewerkt."
+            f"Versionering: handmatige versieaanpassing "
+            f"{format_version(head_version)} -> "
+            f"{format_version(staged_version)}"
         )
         return
 
-    if staged_version != head_version:
-        raise RuntimeError(
-            "library.json bevat al een andere "
-            "gestagede versie. Los dit eerst op."
+    # Bepaal of het commit type een versieaanpassing vereist.
+    level = get_commit_level(message)
+
+    if level is None:
+        print(
+            "Versionering: geen automatische "
+            "versieaanpassing nodig."
         )
+        return
+
+    expected_version = bump_version(
+        head_version, level
+    )
 
     library["version"] = format_version(
         expected_version
