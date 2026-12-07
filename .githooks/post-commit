@@ -3,4 +3,21 @@
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT" || exit 1
 
-python scripts/versioning.py tag
+# Voorkom recursie bij git commit --amend.
+if [ "$HS_VERSIONING_AMEND" = "1" ]; then
+    exit 0
+fi
+
+# Controleer of library.json nog staged wijzigingen bevat.
+if ! git diff --cached --quiet -- library.json; then
+
+    echo "Versionering: commit wordt aangevuld met library.json"
+
+    HS_VERSIONING_AMEND=1 git commit --amend --no-edit --no-verify || exit 1
+
+fi
+
+# Maak de tag op basis van de definitieve commit.
+python scripts/versioning.py tag || exit 1
+
+exit 0
