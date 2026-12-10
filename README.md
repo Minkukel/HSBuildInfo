@@ -126,6 +126,24 @@ for (std::size_t index = 0; index < moduleCount; ++index)
 }
 ```
 
+### Optional print helpers
+
+`HSBuildInfoPrint.h` offers ready-made output on top of the data API. It
+depends only on the Arduino `Print` interface (not on HSLogger); the core
+`HSBuildInfo.h` stays free of Arduino headers.
+
+```cpp
+#include <HSBuildInfoPrint.h>
+
+HSBuildInfo::printAll(Serial);          // everything below in one call
+HSBuildInfo::printFirmwareInfo(Serial);
+HSBuildInfo::printGitInfo(Serial);
+HSBuildInfo::printBuildId(Serial);
+HSBuildInfo::printModules(Serial);
+```
+
+`toString(GitState)` and `toString(DirtyState)` return static text.
+
 The build ID combines firmware version, full commit (or `no-commit`) and
 dirty state. It marks local modifications but is not a content hash of those
 changes.
