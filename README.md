@@ -103,8 +103,9 @@ and dirty state. States use `GitState` and `DirtyState` enums; empty tag or
 commit strings mean that value is not available. Returned strings refer to
 static compile-time storage.
 
-HSBuildInfo provides data only. Applications decide whether and how to log
-or display it, for example:
+The core API also provides `toString(GitState)` and `toString(DirtyState)`,
+which return static text. Applications can decide how to log or display the
+data, for example:
 
 ```cpp
 Serial.printf(
@@ -141,8 +142,6 @@ HSBuildInfo::printGitInfo(Serial);
 HSBuildInfo::printBuildId(Serial);
 HSBuildInfo::printModules(Serial);
 ```
-
-`toString(GitState)` and `toString(DirtyState)` return static text.
 
 The build ID combines firmware version, full commit (or `no-commit`) and
 dirty state. It marks local modifications but is not a content hash of those

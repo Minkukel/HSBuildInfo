@@ -2,32 +2,6 @@
 
 namespace HSBuildInfo
 {
-    const char* toString(GitState state) noexcept
-    {
-        switch (state)
-        {
-            case GitState::Available:    return "Available";
-            case GitState::Unavailable:  return "Unavailable";
-            case GitState::NoRepository: return "NoRepository";
-            case GitState::NoCommits:    return "NoCommits";
-            case GitState::Unknown:      return "Unknown";
-        }
-
-        return "Unknown";
-    }
-
-    const char* toString(DirtyState state) noexcept
-    {
-        switch (state)
-        {
-            case DirtyState::Clean: return "Clean";
-            case DirtyState::Dirty: return "Dirty";
-            case DirtyState::Unknown: return "Unknown";
-        }
-
-        return "Unknown";
-    }
-
     void printFirmwareInfo(Print& out)
     {
         const FirmwareInfo& firmware = getFirmwareInfo();

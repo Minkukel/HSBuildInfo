@@ -1,6 +1,6 @@
 {
     "name": "HSBuildInfo",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Compile-time firmware and dependency build metadata for PlatformIO.",
     "frameworks": [
         "arduino"

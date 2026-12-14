@@ -9,9 +9,6 @@
 // not on HSLogger.
 namespace HSBuildInfo
 {
-    const char* toString(GitState state) noexcept;
-    const char* toString(DirtyState state) noexcept;
-
     void printFirmwareInfo(Print& out);
     void printGitInfo(Print& out);
     void printBuildId(Print& out);

@@ -52,6 +52,9 @@ namespace HSBuildInfo
         DirtyState dirty;
     };
 
+    const char* toString(GitState state) noexcept;
+    const char* toString(DirtyState state) noexcept;
+
     const FirmwareInfo& getFirmwareInfo() noexcept;
     const GitInfo& getGitInfo() noexcept;
     const ModuleInfo* getModules(std::size_t& count) noexcept;
